@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부산 2박3일 여행 일정</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1D3A;
+    --deep: #0A1628;
+    --ocean: #1A4B7A;
+    --teal: #0D8FAF;
+    --sky: #38C5E0;
+    --foam: #C5E8F5;
+    --gold: #FFD166;
+    --coral: #FF6B6B;
+    --mint: #06D6A0;
+    --white: #EEF5FB;
+    --gray: #7A9BBE;
+    --light-gray: #9DB8D2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    background: var(--deep);
+    color: var(--white);
+    min-height: 100vh;
+    padding-bottom: 60px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    background: linear-gradient(150deg, #071020 0%, #0B2A52 60%, #0D4A7A 100%);
+    padding: 44px 28px 36px;
+    text-align: center;
+    border-bottom: 1px solid rgba(56,197,224,0.1);
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--gold);
+    color: #1a1000;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em { font-style: normal; color: var(--sky); }
+  .hero p { font-size: 13px; color: var(--gray); margin-bottom: 22px; line-height: 1.6; }
+  .hero-tags { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
+  .tag {
+    background: rgba(56,197,224,0.1);
+    border: 1px solid rgba(56,197,224,0.2);
+    color: var(--foam);
+    font-size: 11px;
+    padding: 4px 11px;
+    border-radius: 20px;
+  }
+
+  .container { max-width: 700px; margin: 0 auto; padding: 0 18px; }
+
+  .day-header {
+    display: flex; align-items: center; gap: 13px;
+    padding: 36px 0 18px;
+  }
+  .day-num {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .d0 { background: rgba(255,107,107,0.15); border: 1.5px solid rgba(255,107,107,0.5); color: #FF6B6B; }
+  .d1 { background: rgba(255,209,102,0.15); border: 1.5px solid rgba(255,209,102,0.5); color: var(--gold); }
+  .d2 { background: rgba(6,214,160,0.15); border: 1.5px solid rgba(6,214,160,0.5); color: var(--mint); }
+  .day-text h2 { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+  .day-text p { font-size: 12px; color: var(--gray); margin-top: 3px; }
+
+  .timeline { padding-left: 14px; position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 4px; bottom: 4px;
+    width: 1.5px;
+    background: linear-gradient(to bottom, transparent, rgba(56,197,224,0.15) 15%, rgba(56,197,224,0.15) 85%, transparent);
+  }
+
+  .event {
+    display: block;
+    margin-bottom: 4px; position: relative;
+  }
+  .event::before {
+    content: ''; position: absolute; left: -18px; top: 6px;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--teal); border: 1.5px solid var(--deep);
+    box-shadow: 0 0 0 2px rgba(13,143,175,0.2);
+  }
+  .event.food::before { background: var(--coral); box-shadow: 0 0 0 2px rgba(255,107,107,0.2); }
+  .event.hot::before  { background: var(--gold);  box-shadow: 0 0 0 2px rgba(255,209,102,0.2); }
+  .event.free::before { background: var(--mint);  box-shadow: 0 0 0 2px rgba(6,214,160,0.2); }
+
+  .etime {
+    font-size: 12px; font-weight: 700; color: var(--sky);
+    line-height: 1; letter-spacing: 0.5px;
+    margin-bottom: 5px; padding-top: 0;
+    display: block;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 12px 14px;
+    margin-bottom: 7px; position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; border-radius: 3px 0 0 3px; background: var(--teal);
+  }
+  .event.food .card::before { background: var(--coral); }
+  .event.hot  .card::before { background: var(--gold); }
+  .event.free .card::before { background: var(--mint); }
+
+  .card-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 8px; margin-bottom: 5px;
+  }
+  .card-name { font-size: 14px; font-weight: 700; line-height: 1.35; flex: 1; }
+  .badge-hot {
+    display: inline-block; background: rgba(255,209,102,0.18);
+    border: 1px solid rgba(255,209,102,0.38); color: var(--gold);
+    font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 6px;
+    margin-left: 5px; letter-spacing: 0.3px; vertical-align: middle;
+  }
+  .badge-warn {
+    display: inline-block; background: rgba(255,107,107,0.15);
+    border: 1px solid rgba(255,107,107,0.38); color: var(--coral);
+    font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 6px;
+    margin-left: 5px; vertical-align: middle;
+  }
+  .pill {
+    font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 10px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .pill-pay  { background: rgba(255,209,102,0.1); color: var(--gold); border: 1px solid rgba(255,209,102,0.25); }
+  .pill-free { background: rgba(6,214,160,0.1); color: var(--mint); border: 1px solid rgba(6,214,160,0.25); }
+  .pill-warn { background: rgba(255,107,107,0.1); color: var(--coral); border: 1px solid rgba(255,107,107,0.3); }
+
+  .card-desc { font-size: 12px; font-weight: 400; color: var(--light-gray); line-height: 1.65; }
+  .card-desc b { font-weight: 700; color: var(--foam); }
+
+  .travel-block {
+    background: linear-gradient(135deg, rgba(13,79,122,0.3), rgba(13,143,175,0.15));
+    border: 1px solid rgba(56,197,224,0.15); border-radius: 14px;
+    padding: 18px 20px; display: flex; align-items: center; gap: 14px; margin: 28px 0 0;
+  }
+  .tb-icon { font-size: 28px; }
+  .tb-text h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .tb-text p { font-size: 12px; color: var(--gray); line-height: 1.5; }
+
+  /* COST */
+  .cost-wrap { margin-top: 44px; }
+  .cost-title {
+    font-size: 18px; font-weight: 700; margin-bottom: 18px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(56,197,224,0.15);
+  }
+  .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 480px) { .cost-grid { grid-template-columns: 1fr; } }
+  .cost-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 13px; padding: 15px 16px;
+  }
+  .cost-card h4 { font-size: 11px; font-weight: 700; color: var(--gray); letter-spacing: 0.8px; margin-bottom: 10px; }
+  .cr {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12px;
+  }
+  .cr:last-child { border-bottom: none; }
+  .cr .l { color: var(--light-gray); }
+  .cr .r { font-weight: 700; }
+  .cr.sub { padding-top: 8px; margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: none; }
+  .cr.sub .l { font-weight: 700; color: var(--white); }
+  .cr.sub .r { color: var(--sky); font-size: 13px; }
+
+  .total-box {
+    background: linear-gradient(135deg, #1A4B7A, #0D8FAF);
+    border-radius: 16px; padding: 24px; text-align: center;
+  }
+  .total-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; opacity: 0.8; margin-bottom: 8px; text-transform: uppercase; }
+  .total-amount { font-size: 32px; font-weight: 700; letter-spacing: -1px; }
+  .total-per { font-size: 13px; opacity: 0.85; margin-top: 5px; }
+  .total-note { font-size: 11px; opacity: 0.6; margin-top: 8px; line-height: 1.6; }
+
+  .tips {
+    margin-top: 24px; background: rgba(255,209,102,0.04);
+    border: 1px solid rgba(255,209,102,0.18); border-radius: 14px; padding: 18px 20px;
+  }
+  .tips h3 { font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
+  .tip { display: flex; gap: 8px; font-size: 12px; color: var(--foam); margin-bottom: 8px; line-height: 1.6; }
+  .tip .ic { flex-shrink: 0; color: var(--gold); margin-top: 1px; }
+  .tip b { font-weight: 700; color: var(--white); }
+
+  /* FILTER TABS */
+  .filter-bar {
+    display: flex; gap: 6px;
+    padding: 20px 18px 4px;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+  .filter-btn {
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    color: var(--light-gray);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px; font-weight: 500;
+    padding: 6px 12px; border-radius: 20px;
+    cursor: pointer; transition: all 0.18s;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .filter-btn:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+  }
+  .filter-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+  .filter-btn.active-all {
+    background: rgba(56,197,224,0.18);
+    border-color: var(--sky);
+    color: var(--sky);
+  }
+
+  /* hidden events */
+  .event.hidden { display: none; }
+  .day-section.hidden { display: none; }
+
+  /* MAP */
+  .map-section { margin-top: 44px; }
+  .map-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(56,197,224,0.15); }
+  .map-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .map-tab {
+    font-family: "Noto Sans KR", sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 8px 20px; border-radius: 24px; cursor: pointer;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    color: var(--light-gray); transition: all 0.18s;
+  }
+  .map-tab:hover { background: rgba(255,255,255,0.09); color: var(--white); }
+  .map-tab.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .map-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--light-gray); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">여자 셋 · 2박3일 · 차 이용</div>
+  <h1>부산 <em>4월 24–26일</em><br>알찬 여행 일정</h1>
+  <p>인천 출발 · 토·일 여유롭게 · 4월 26일 밤 9시 귀가</p>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active-all" data-filter="all" onclick="filterEvents('all', this)">전체</button>
+  <button class="filter-btn" data-filter="숙소" onclick="filterEvents('숙소', this)">숙소</button>
+  <button class="filter-btn" data-filter="맛집" onclick="filterEvents('맛집', this)">맛집</button>
+  <button class="filter-btn" data-filter="관광지" onclick="filterEvents('관광지', this)">관광지</button>
+</div>
+
+<div class="container">
+
+  <!-- D0 -->
+  <div class="day-section">
+  <div class="day-header">
+    <div class="day-num d0">D0</div>
+    <div class="day-text">
+      <h2>4월 24일 (금) · 이동의 밤</h2>
+      <p>인천 출발 → 부산 새벽 도착 · 체크인</p>
+    </div>
+  </div>
+
+  <div class="travel-block">
+    <div class="tb-icon">🚗</div>
+    <div class="tb-text">
+      <h3>밤 10~11시 인천 출발 → 새벽 2~3시 부산 도착</h3>
+      <p>경부고속도로 약 400km · 4.5시간 소요 · 야간 도로 쾌적</p>
+    </div>
+  </div>
+
+  <div class="timeline" style="margin-top:16px">
+    <div class="event food" data-cat="숙소">
+      <div class="etime">새벽<br>2~3시</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🏨 브라운도트 호텔 양정 체크인</div>
+          <span class="pill pill-pay">숙박 별도</span>
+        </div>
+        <div class="card-desc">짐 풀고 쉬기. 배고프면 근처 24시간 조선돼지국밥 서면점 야식 가능</div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /day-section D0 -->
+
+  <!-- D1 -->
+  <div class="day-section">
+  <div class="day-header">
+    <div class="day-num d1">D1</div>
+    <div class="day-text">
+      <h2>4월 25일 (토) · 서부산 + 레드라인 + 고옥 저녁</h2>
+      <p>흰여울 · 영도 브런치 · 시티투어버스 · 광안리 야경</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="event food" data-cat="맛집">
+      <div class="etime">10:00</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🥣 안목 서면 — 아침</div>
+          <span class="pill pill-pay">₩10,000/인</span>
+        </div>
+        <div class="card-desc">미슐랭 빕 구르망 선정 돼지국밥. 호텔 도보 5분. 셀프 반찬 무한리필. 천천히 든든하게 출발<br>📍 <b>주차: 호텔 주차장 그대로 이용, 도보 이동 (가게 앞 주차 어려움)</b></div>
+      </div>
+    </div>
+
+    <div class="event hot" data-cat="관광지">
+      <div class="etime">11:30</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🏘️ 흰여울문화마을 <span class="badge-hot">핫플</span></div>
+          <span class="pill pill-free">무료</span>
+        </div>
+        <div class="card-desc">호텔에서 차로 20분. 요즘 가장 핫한 영도 골목. <b>지중해 감성 절벽 마을</b> — 포토스팟 가득. 천천히 사진 찍으며 1시간 30분 산책<br>📍 <b>주차: 흰여울문화마을 공영주차장 (유료). 주말 매우 혼잡 — 꽉 찼으면 영도 봉래산 순환로 따라 올라가서 빈 자리 찾기</b></div>
+      </div>
+    </div>
+
+    <div class="event food" data-cat="맛집">
+      <div class="etime">13:00</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🍽️ 영도 바다뷰 카페 — 점심 브런치</div>
+          <span class="pill pill-pay">₩15,000/인</span>
+        </div>
+        <div class="card-desc">흰여울 바로 근처 절벽 위 뷰 카페. 브런치 + 커피로 여유. <b>통창으로 바다 한눈에</b> 들어오는 인생 카페들 포진. 약 1시간 30분<br>📍 <b>주차: 대부분 발렛 or 카페 전용 주차장. 흰여울 공영주차장 그대로 써도 도보 5~10분</b></div>
+      </div>
+    </div>
+
+    <div class="event" data-cat="관광지">
+      <div class="etime">14:45</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🚗 부산역 이동 + 주차 + 여유</div>
+          <span class="pill pill-free">—</span>
+        </div>
+        <div class="card-desc">영도에서 부산역 공영주차장까지 차로 15분. 주차 후 1번 출구 앞 탑승장 위치 확인. 버스 대기 15~20분 여유<br>📍 <b>주차: 부산역 광장 공영주차장 (버스 타는 동안 종일 주차). 하루 ₩10,000 내외. 광장 동편/서편 두 곳</b></div>
+      </div>
+    </div>
+
+    <div class="event hot" data-cat="관광지">
+      <div class="etime">16:00<br>🚌핵심</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🚌 시티투어버스 레드라인 <span class="badge-hot">낮 다리뷰</span></div>
+          <span class="pill pill-pay">₩20,000/인</span>
+        </div>
+        <div class="card-desc">부산역 출발. <b>부산항대교 진입로 고가 회전 구간</b> 통과! 2층 오픈탑에서 바다 위를 빙 돌며 올라가는 짜릿한 구간. 해운대까지 약 90분. 현장 선착순 (차는 부산역 주차)</div>
+      </div>
+    </div>
+
+    <div class="event free" data-cat="관광지">
+      <div class="etime">17:40</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🏖️ 해운대 해수욕장 자유시간</div>
+          <span class="pill pill-free">무료</span>
+        </div>
+        <div class="card-desc">버스에서 내려 석양 배경으로 사진 찍기. 여유롭게 30~40분 산책 후 고옥으로 이동 (해운대→남천역 차로 15분)</div>
+      </div>
+    </div>
+
+    <div class="event food" data-cat="맛집">
+      <div class="etime">19:00</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🍱 고옥 — 저녁 <span class="badge-hot">남천역 맛집</span></div>
+          <span class="pill pill-warn">웨이팅 있음</span>
+        </div>
+        <div class="card-desc">남천역 히츠마부시 (장어덮밥) 맛집. 3가지 방법으로 먹는 특별한 경험. 광안리 바로 옆이라 저녁 후 야경으로 자연스럽게 연결. <b>예약은 캐치테이블 앱으로만 가능</b> — 주말은 미리 잡아두세요<br>📍 <b>주차: 차는 부산역에 있음 — 해운대에서 택시로 남천역 이동 (약 ₩15,000). 가게 앞 공영/민영 주차장 있음</b></div>
+      </div>
+    </div>
+
+    <div class="event hot" data-cat="관광지">
+      <div class="etime">21:00</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🌉 광안리 야경 + 광안대교 라이트쇼</div>
+          <span class="pill pill-free">무료</span>
+        </div>
+        <div class="card-desc">밤 8·9·10시 광안대교 조명쇼. 해변 산책하며 구경. 편의점 음료 들고 모래사장에 앉아 야경 즐기기. 숙소 귀가<br>📍 <b>주차: 남천역/광안리에 차 없음 (부산역 차 회수 필요). 숙소로 갈 때 택시 or 밤늦게 부산역 경유 후 양정 귀가</b></div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /day-section D1 -->
+
+  <!-- D2 -->
+  <div class="day-section">
+  <div class="day-header">
+    <div class="day-num d2">D2</div>
+    <div class="day-text">
+      <h2>4월 26일 (일) · 동부산 + 스카이캡슐 + 귀가</h2>
+      <p>기와집대구탕 · 달맞이길 · 스카이캡슐 16:45 · 수변최고돼지국밥 → 밤 9시 인천 출발</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="event food" data-cat="맛집">
+      <div class="etime">09:00</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🐟 해운대 기와집대구탕 — 아침</div>
+          <span class="pill pill-pay">₩13,000/인</span>
+        </div>
+        <div class="card-desc">달맞이길에 위치. 오전 8시부터 영업. 맑고 시원한 대구탕으로 속 든든하게. 로컬 분위기 물씬. 호텔에서 차로 30분<br>📍 <b>주차: 가게 앞 소규모 주차장 or 달맞이길 노상 (아침은 여유)</b></div>
+      </div>
+    </div>
+
+    <div class="event hot" data-cat="관광지">
+      <div class="etime">10:30</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🌊 달맞이길 드라이브 + 카페</div>
+          <span class="pill pill-pay">커피 ₩8,000~</span>
+        </div>
+        <div class="card-desc">기와집 바로 옆 달맞이길에서 시작. 해운대 최고 드라이브 코스. 바다 전망 카페에서 여유롭게 커피 + 사진 찍기. 약 80분<br>📍 <b>주차: 카페 자체 주차장 이용 (대형 카페는 있음). 없으면 달맞이길 공영주차장</b></div>
+      </div>
+    </div>
+
+    <div class="event food" data-cat="맛집">
+      <div class="etime">12:30</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🍜 해운대 시장 점심 — 가볍게</div>
+          <span class="pill pill-pay">₩15,000/인</span>
+        </div>
+        <div class="card-desc">해운대 전통시장 또는 해변 근처 맛집. 밀면·회·국수 등 가볍게. 저녁에 돼지국밥 계획 있으니 <b>너무 과식하지 말기</b>. 약 1시간<br>📍 <b>주차: 해운대 해수욕장 공영주차장 (점심 시간대 유료, 주말 혼잡)</b></div>
+      </div>
+    </div>
+
+    <div class="event free" data-cat="관광지">
+      <div class="etime">14:00</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🏖️ 해운대 해수욕장 자유시간</div>
+          <span class="pill pill-free">무료</span>
+        </div>
+        <div class="card-desc">해변 산책, 기념품 쇼핑, 포토스팟. 부산 바다 감성 마지막 흡수. 약 2시간 15분 여유. <b>16:30까지 미포정거장 주차장으로 차 이동</b><br>📍 <b>주차: 해운대 해수욕장 공영주차장에서 미포까지 차로 5분 이동</b></div>
+      </div>
+    </div>
+
+    <div class="event hot" data-cat="관광지">
+      <div class="etime">16:45</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🚃 해변열차 미포 → 청사포 <span class="badge-hot">왕복 탑승</span></div>
+          <span class="pill pill-pay">₩12,000×3 (2회권)</span>
+        </div>
+        <div class="card-desc">미포정거장 출발 → 청사포 방향. <b>편도 30분, 바다뷰 만끽</b>. 해변열차는 현장 구매 가능 (예약 필요 X). <b>왕복하려면 2회권 필요</b> — 차가 미포에 있으니 청사포 구경 후 다시 미포로 복귀. <br>📍 <b>주차: 미포정거장 전용 주차장 (유료, 시간당 ₩2,000 내외)</b> — 주말 혼잡하니 자리 잡자마자 표 구매</div>
+      </div>
+    </div>
+
+    <div class="event food" data-cat="관광지">
+      <div class="etime">17:15</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🌇 청사포 일몰 + 흰 등대 포토</div>
+          <span class="pill pill-free">무료</span>
+        </div>
+        <div class="card-desc">청사포정거장 하차 후 <b>빨간 등대·흰 등대 포토스팟</b>까지 도보 5~10분. 일몰 직전 골든아워 — 분위기 최고. 약 40~50분 여유롭게 사진 + 산책</div>
+      </div>
+    </div>
+
+    <div class="event" data-cat="관광지">
+      <div class="etime">18:10</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🚃 해변열차 청사포 → 미포 복귀</div>
+          <span class="pill pill-free">2회권 사용</span>
+        </div>
+        <div class="card-desc">청사포정거장에서 미포 방향 열차 탑승. <b>편도 30분</b>. 미포 도착 후 주차해둔 차량 수령. 18:45경 민락으로 출발</div>
+      </div>
+    </div>
+
+    <div class="event food" data-cat="맛집">
+      <div class="etime">19:15</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🍲 수변최고돼지국밥 민락본점 — 마지막 저녁 <span class="badge-hot">로컬 맛집</span></div>
+          <span class="pill pill-pay">₩12,000/인</span>
+        </div>
+        <div class="card-desc">민락수변공원 근처 유명 돼지국밥집. <b>미포에서 차로 약 15~20분</b>. 진한 국물 + 수육까지 든든하게. 긴 귀가 운전 전 부산 마지막 한 그릇. 약 1시간 15분<br>📍 <b>주차: 민락수변공원 공영주차장 (유료) 또는 가게 주변 노상</b> — 저녁 시간대 가게 앞 만차 가능</div>
+      </div>
+    </div>
+
+    <div class="event" data-cat="관광지">
+      <div class="etime">20:30</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">⛽ 짐 정리 + 주유</div>
+          <span class="pill pill-free">—</span>
+        </div>
+        <div class="card-desc">민락 근처 주유소에서 기름 가득. 차 안 짐 재정리, 간식·물 구비. 운전 교대 순서 정하기</div>
+      </div>
+    </div>
+
+    <div class="event hot" data-cat="관광지">
+      <div class="etime">21:00</div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-name">🚗 인천 귀가 출발</div>
+          <span class="pill pill-pay">새벽 1:30 도착 예상</span>
+        </div>
+        <div class="card-desc">경부고속도로 약 4.5시간. 운전 교대 권장. 고속도로 휴게소 한 번씩 들러 스트레칭</div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /day-section D2 -->
+
+  <!-- 지도 -->
+  <div class="map-section">
+    <div class="map-title">🗺️ 여행 경로 지도</div>
+    <div class="map-tabs">
+      <button class="map-tab active" onclick="switchDay(1, this)">📅 4월 25일 (토)</button>
+      <button class="map-tab" onclick="switchDay(2, this)">📅 4월 26일 (일)</button>
+    </div>
+    <div id="map" style="width:100%;height:420px;border-radius:12px;overflow:hidden;"></div>
+    <div class="map-legend" id="map-legend"></div>
+  </div>
+
+  <!-- 예상 경비 -->
+  <div class="cost-wrap">
+    <div class="cost-title">💰 예상 경비 (3인 기준)</div>
+
+    <div class="cost-grid">
+      <div class="cost-card">
+        <h4>🛣️ 이동 / 왕복</h4>
+        <div class="cr"><span class="l">기름값 (800km)</span><span class="r">₩140,000</span></div>
+        <div class="cr"><span class="l">고속도로 통행료</span><span class="r">₩80,000</span></div>
+        <div class="cr"><span class="l">현지 주차비 (공영)</span><span class="r">₩40,000</span></div>
+        <div class="cr"><span class="l">시내 택시 (해운대→남천 등)</span><span class="r">₩20,000</span></div>
+        <div class="cr sub"><span class="l">소계</span><span class="r">₩280,000</span></div>
+      </div>
+
+      <div class="cost-card">
+        <h4>🏨 숙박 2박</h4>
+        <div class="cr"><span class="l">브라운도트 호텔 양정</span><span class="r">₩210,000</span></div>
+        <div class="cr"><span class="l">1박 ₩105,000</span><span class="r">× 2박</span></div>
+        <div class="cr sub"><span class="l">소계</span><span class="r">₩210,000</span></div>
+      </div>
+
+      <div class="cost-card">
+        <h4>🍽️ 식비 (3인 전체)</h4>
+        <div class="cr"><span class="l">안목 돼지국밥 (₩10k×3)</span><span class="r">₩30,000</span></div>
+        <div class="cr"><span class="l">영도 브런치 (₩15k×3)</span><span class="r">₩45,000</span></div>
+        <div class="cr"><span class="l">고옥 저녁 (₩40k×3)</span><span class="r">₩120,000</span></div>
+        <div class="cr"><span class="l">기와집대구탕 (₩13k×3)</span><span class="r">₩39,000</span></div>
+        <div class="cr"><span class="l">해운대 점심 (₩15k×3)</span><span class="r">₩45,000</span></div>
+        <div class="cr"><span class="l">수변최고돼지국밥 (₩12k×3)</span><span class="r">₩36,000</span></div>
+        <div class="cr"><span class="l">커피·음료 등</span><span class="r">₩60,000</span></div>
+        <div class="cr sub"><span class="l">소계</span><span class="r">₩375,000</span></div>
+      </div>
+
+      <div class="cost-card">
+        <h4>🎡 입장 · 액티비티</h4>
+        <div class="cr"><span class="l">레드라인 버스 (₩20k×3)</span><span class="r">₩60,000</span></div>
+        <div class="cr"><span class="l">해변열차 2회권 (₩12k×3)</span><span class="r">₩36,000</span></div>
+        <div class="cr"><span class="l">흰여울마을 · 청사포 일몰</span><span class="r">무료 🎉</span></div>
+        <div class="cr"><span class="l">광안리 야경</span><span class="r">무료 🎉</span></div>
+        <div class="cr sub"><span class="l">소계</span><span class="r">₩96,000</span></div>
+      </div>
+    </div>
+
+    <div class="total-box">
+      <div class="total-label">3인 총 예상 경비</div>
+      <div class="total-amount">약 ₩955,000</div>
+      <div class="total-per">1인당 약 <b>₩318,000</b></div>
+      <div class="total-note">숙박 ₩210,000 확정 · 식비·경비는 실제 이용에 따라 변동<br>고옥 고급 코스 선택 시 추가 가능 · 쇼핑 별도</div>
+    </div>
+  </div>
+
+  <!-- 꿀팁 -->
+  <div class="tips" style="margin-bottom:8px">
+    <h3>꼭 챙겨두세요</h3>
+    <div class="tip"><span class="ic">🚃</span><span><b>해변열차는 현장 구매 가능</b> (예약 불필요). 미포정거장에서 탑승. 왕복 2회권 ₩12,000/인</span></div>
+    <div class="tip"><span class="ic">🕐</span><span><b>영도 흰여울마을</b>은 주말 오전이 한적해요. 11:30 도착 추천. 주차는 공영주차장 이용</span></div>
+    <div class="tip"><span class="ic">🍽️</span><span><b>고옥</b> 예약은 네이버 불가 — <b>캐치테이블 앱</b>으로만 예약 가능. 주말은 미리 잡아두세요</span></div>
+    <div class="tip"><span class="ic">🚌</span><span><b>레드라인 버스</b>는 현장 선착순. 부산역 1번 출구 앞 탑승장에서 현장 구매</span></div>
+    <div class="tip"><span class="ic">🧥</span><span>4월 부산 저녁과 버스 2층은 예상보다 쌀쌀해요. 얇은 겉옷 꼭 챙기기</span></div>
+    <div class="tip"><span class="ic">🚗</span><span>흰여울 · 스카이캡슐 주변 주말 주차 매우 혼잡. 일찍 가거나 공영주차장 이용</span></div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+function filterEvents(cat, btn) {
+  // Update button states
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.remove('active', 'active-all');
+  });
+  if (cat === 'all') {
+    btn.classList.add('active-all');
+  } else {
+    btn.classList.add('active');
+  }
+
+  // Show/hide events
+  const allEvents = document.querySelectorAll('.event');
+  allEvents.forEach(ev => {
+    if (cat === 'all') {
+      ev.classList.remove('hidden');
+    } else {
+      const evCat = ev.getAttribute('data-cat');
+      if (evCat === cat) {
+        ev.classList.remove('hidden');
+      } else {
+        ev.classList.add('hidden');
+      }
+    }
+  });
+
+  // Show/hide day sections (header + timeline): hide if no visible events
+  const containers = document.querySelectorAll('.day-section');
+  containers.forEach(sec => {
+    const visibleEvents = sec.querySelectorAll('.event:not(.hidden)');
+    if (visibleEvents.length === 0 && cat !== 'all') {
+      sec.classList.add('hidden');
+    } else {
+      sec.classList.remove('hidden');
+    }
+  });
+
+  // Cost/tips always visible
+}
+</script>
+<script>
+var days = {
+  1: {
+    color: "#FFD166",
+    spots: [
+      { name: "브라운도트 호텔 양정", emoji: "🏨", lat: 35.1713889, lng: 129.0688889, color: "#FF6B6B", note: "숙소" },
+      { name: "안목 서면", emoji: "🥣", lat: 35.151552, lng: 129.0580477, color: "#FFA07A", note: "아침" },
+      { name: "흰여울문화마을", emoji: "🏘️", lat: 35.0782798, lng: 129.0453198, color: "#FFD166", note: "영도 핫플" },
+      { name: "시티투어버스 (부산역)", emoji: "🚌", lat: 35.1143413, lng: 129.0397432, color: "#38C5E0", note: "레드라인 탑승" },
+      { name: "해운대 해수욕장", emoji: "🏖️", lat: 35.158697, lng: 129.160384, color: "#38C5E0", note: "자유시간" },
+      { name: "고옥", emoji: "🍱", lat: 35.1437149, lng: 129.1097246, color: "#FF6B6B", note: "저녁" },
+      { name: "광안리 야경", emoji: "🌉", lat: 35.1531696, lng: 129.118666, color: "#06D6A0", note: "야경" }
+    ]
+  },
+  2: {
+    color: "#06D6A0",
+    spots: [
+      { name: "브라운도트 호텔 양정", emoji: "🏨", lat: 35.1713889, lng: 129.0688889, color: "#FF6B6B", note: "숙소 출발" },
+      { name: "기와집대구탕", emoji: "🐟", lat: 35.161079, lng: 129.1700367, color: "#FFA07A", note: "아침" },
+      { name: "달맞이길 드라이브 + 카페", emoji: "🌊", lat: 35.1629, lng: 129.1710, color: "#38C5E0", note: "드라이브 코스" },
+      { name: "해운대 시장 점심", emoji: "🍜", lat: 35.1612, lng: 129.1637, color: "#FFA07A", note: "점심" },
+      { name: "해운대 해수욕장", emoji: "🏖️", lat: 35.158697, lng: 129.160384, color: "#38C5E0", note: "자유시간" },
+      { name: "해변열차 미포정거장", emoji: "🚃", lat: 35.158284, lng: 129.17276, color: "#06D6A0", note: "해변열차 탑승" },
+      { name: "청사포 일몰 + 흰 등대", emoji: "🌇", lat: 35.1651, lng: 129.1862, color: "#FFD166", note: "포토스팟" },
+      { name: "수변최고돼지국밥", emoji: "🍲", lat: 35.1567627, lng: 129.13427, color: "#FF6B6B", note: "마지막 저녁" },
+      { name: "인천 귀가 출발", emoji: "🚗", lat: 35.1713889, lng: 129.0688889, color: "#9DB8D2", note: "밤 9시 출발" }
+    ]
+  }
+};
+
+var map = null;
+var currentLayers = [];
+
+function initMap() {
+  map = L.map("map", { zoomControl: true, scrollWheelZoom: false });
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    attribution: "© OpenStreetMap © CARTO",
+    maxZoom: 19
+  }).addTo(map);
+  renderDay(1);
+}
+
+function clearLayers() {
+  for (var i = 0; i < currentLayers.length; i++) map.removeLayer(currentLayers[i]);
+  currentLayers = [];
+}
+
+function makeIcon(color, num) {
+  var html = '<div style="width:28px;height:28px;border-radius:50%;background:' + color + ';border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0A1628;box-shadow:0 2px 8px rgba(0,0,0,0.45);">' + num + '</div>';
+  return L.divIcon({ html: html, className: "", iconSize: [28,28], iconAnchor: [14,14], popupAnchor: [0,-16] });
+}
+
+function renderDay(dayNum) {
+  clearLayers();
+  var day = days[dayNum];
+  var latlngs = day.spots.map(function(s){ return [s.lat, s.lng]; });
+
+  var line = L.polyline(latlngs, { color: day.color, weight: 3, opacity: 0.8, dashArray: "8,6" }).addTo(map);
+  currentLayers.push(line);
+
+  day.spots.forEach(function(s, i) {
+    var m = L.marker([s.lat, s.lng], { icon: makeIcon(s.color, i+1) })
+      .addTo(map)
+      .bindPopup("<b style='font-size:13px'>" + s.emoji + " " + s.name + "</b><br><span style='font-size:11px;color:#555'>" + s.note + "</span>");
+    currentLayers.push(m);
+  });
+
+  map.fitBounds(L.latLngBounds(latlngs), { padding: [40,40] });
+
+  var legend = document.getElementById("map-legend");
+  legend.innerHTML = day.spots.map(function(s, i){
+    return '<div class="legend-item"><div class="legend-dot" style="background:' + s.color + '"></div><span>' + (i+1) + '. ' + s.emoji + ' ' + s.name + '</span></div>';
+  }).join("");
+}
+
+function switchDay(dayNum, btn) {
+  document.querySelectorAll(".map-tab").forEach(function(b){ b.classList.remove("active"); });
+  btn.classList.add("active");
+  renderDay(dayNum);
+}
+
+window.addEventListener("load", initMap);
+</script>
+
+</body>
+</html>
